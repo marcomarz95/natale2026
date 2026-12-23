@@ -1,0 +1,1282 @@
+<html>
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<meta name="theme-color" content="#10263b">
+
+<title>Un Natale speciale 🎁</title>
+
+<style>
+
+/* =========================
+   IMPOSTAZIONI GENERALI
+========================= */
+
+:root {
+  --red: #bd2639;
+  --gold: #f3cb76;
+  --navy: #10263b;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  font-family: Georgia, serif;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      180deg,
+      #10263b,
+      #254b64
+    );
+
+  text-align: center;
+}
+
+.container {
+  width: min(100%, 850px);
+  margin: auto;
+  padding: 35px 14px 65px;
+}
+
+h1 {
+  font-size: clamp(29px, 7vw, 45px);
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  color: #e4edf5;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   NEVE ANIMATA
+========================= */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.flake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+
+  to {
+    transform: translate(35px, 110vh);
+  }
+
+}
+
+
+/* =========================
+   SCHERMATA INIZIALE
+========================= */
+
+.scene {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 3 / 2;
+
+  overflow: hidden;
+
+  border-radius: 15px;
+
+  box-shadow: 0 15px 40px #0006;
+
+}
+
+.scene > img {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+}
+
+
+/* =========================
+   PACCO REGALO
+========================= */
+
+.gift {
+
+  position: absolute;
+
+  z-index: 5;
+
+  left: 27.5%;
+  bottom: 2%;
+
+  width: 45%;
+  height: 60%;
+
+  border: 0;
+  padding: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+.gift:focus-visible {
+
+  outline: 3px solid white;
+  outline-offset: 4px;
+
+}
+
+
+/* Corpo del pacco */
+
+.box {
+
+  position: absolute;
+
+  top: 39%;
+  bottom: 0;
+
+  left: 0;
+  right: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #a81729,
+      #df3445 40%,
+      #c51e32 75%,
+      #941629
+    );
+
+  border-radius: 3px 3px 7px 7px;
+
+  box-shadow: 0 12px 25px #0006;
+
+  overflow: hidden;
+
+}
+
+
+/* Nastro verticale */
+
+.box::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 40%;
+
+  width: 20%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d5a348,
+      #fff0ae,
+      #e1b458
+    );
+
+}
+
+
+/* Decorazioni */
+
+.box::after {
+
+  content: "❄️  ✧  ❄️";
+
+  position: absolute;
+
+  top: 38%;
+  left: 8%;
+
+  width: 85%;
+
+  color: #fff3d4;
+
+  font-size: clamp(9px, 2vw, 20px);
+
+  letter-spacing: 8px;
+
+}
+
+
+/* Coperchio */
+
+.lid {
+
+  position: absolute;
+
+  z-index: 3;
+
+  top: 20%;
+
+  left: -4%;
+
+  width: 108%;
+  height: 20%;
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #a91a2d,
+      #ef4552,
+      #b51c30
+);
+
+  box-shadow: 0 8px 15px #0005;
+
+  transform-origin: 12% 100%;
+
+  transition:
+    transform 1.15s cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+/* Nastro sul coperchio */
+
+.lid::before {
+
+  content: "";
+
+  position: absolute;
+
+  left: 40%;
+
+  width: 20%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d5a348,
+      #fff0ae,
+      #e1b458
+    );
+
+}
+
+
+/* Fiocco */
+
+.bow {
+
+  position: absolute;
+
+  top: -80%;
+
+  left: 25%;
+
+  width: 50%;
+  height: 100%;
+
+}
+
+.bow i {
+
+  position: absolute;
+
+  top: 5%;
+
+  width: 49%;
+  height: 75%;
+
+  border: 7px solid #f3cb76;
+
+  border-radius: 50% 50% 10% 50%;
+
+  box-shadow: 0 3px 8px #0004;
+
+}
+
+.bow i:first-child {
+
+  left: 0;
+
+  transform: rotate(-15deg);
+
+}
+
+.bow i:nth-child(2) {
+
+  right: 0;
+transform: scaleX(-1) rotate(-15deg);
+
+}
+
+.bow b {
+
+  position: absolute;
+
+  top: 25%;
+  left: 42%;
+
+  width: 17%;
+  height: 35%;
+
+  background: #ffe4a0;
+
+  border-radius: 5px;
+
+}
+
+
+/* Apertura */
+
+.gift.open .lid {
+
+  transform:
+    translate(-15px, -75px)
+    rotate(-30deg);
+
+}
+
+.gift.instant .lid {
+
+  transition: none;
+
+}
+
+.gift:disabled {
+
+  cursor: default;
+
+}
+
+
+/* Effetto luminoso */
+
+.gift-glow {
+
+  position: absolute;
+
+  z-index: 1;
+
+  top: 15%;
+  left: 5%;
+
+  width: 90%;
+  height: 55%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      #fff5ba,
+      #f6bd4880,
+      transparent 70%
+    );
+
+  opacity: 0;
+
+  transition: opacity .8s;
+
+}
+
+.gift.open .gift-glow {
+
+  opacity: 1;
+
+}
+
+
+/* =========================
+   PULSANTI
+========================= */
+
+button.action {
+
+  margin: 15px 5px;
+
+  padding: 14px 25px;
+
+  border-radius: 40px;
+
+  border: 1px solid #f5d28a;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d23845,
+      #94182b
+    );
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 18px #0004;
+
+  transition: transform .2s;
+
+}
+
+button.action:active {
+
+  transform: scale(.96);
+
+}
+
+button.secondary {
+
+  background: transparent;
+
+}
+
+
+/* =========================
+   CARD E TRANSIZIONI
+========================= */
+
+.card {
+
+  margin: 30px auto;
+
+  padding: 32px 22px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #eaf2f6
+    );
+
+  color: #253e50;
+
+  box-shadow: 0 15px 35px #0004;
+
+}
+
+.card[hidden] {
+
+  display: none !important;
+
+}
+
+.card.visible {
+
+  animation: appear .8s ease both;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+.card h2 {
+
+  color: #a51f32;
+
+  font-weight: normal;
+
+  font-size: 28px;
+
+}
+
+.card p {
+
+  font-family: Arial, sans-serif;
+
+  line-height: 1.8;
+
+  font-size: 15px;
+
+}
+
+
+/* =========================
+   SCHERMATA SANBRITE
+========================= */
+
+.restaurant {
+
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 490px;
+
+  padding: 55px 25px;
+
+  border: 1px solid #d5b66e;
+
+  border-radius: 20px;
+
+  color: white;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      rgba(10,20,20,.48),
+      rgba(10,20,20,.80)
+    ),
+
+    url("sanbrite-interno.jpg")
+    center center / cover no-repeat;
+
+  box-shadow: 0 15px 40px #0006;
+
+}
+
+
+.restaurant .location {
+
+  color: #f5d58b;
+
+  font-size: 11px;
+
+  letter-spacing: 4px;
+
+  font-family: Arial, sans-serif;
+
+}
+
+
+.restaurant h2 {
+
+  color: #f5d58b;
+
+  font-size: clamp(42px, 10vw, 65px);
+
+  letter-spacing: 7px;
+
+  text-shadow: 0 3px 15px #000;
+
+  margin: 35px 0 20px;
+
+}
+
+
+.restaurant .divider {
+
+  width: 75px;
+
+  height: 2px;
+
+  background: #e8c477;
+
+  margin: 25px auto;
+
+}
+
+
+.restaurant p {
+
+  color: white;
+
+  text-shadow: 0 2px 8px #000;
+
+  line-height: 1.8;
+
+}
+
+
+.restaurant .description {
+
+  font-family: Georgia, serif;
+
+  font-size: 20px;
+
+  font-style: italic;
+
+}
+.restaurant .date {
+
+  color: #ffe2a0;
+
+  font-family: Georgia, serif;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+
+  margin-top: 30px;
+
+}
+
+
+.restaurant .action {
+
+  margin-top: 30px;
+
+}
+
+
+/* =========================
+   SCHERMATA FINALE
+========================= */
+
+.final-penguins {
+
+  font-size: 48px;
+
+  margin: 15px;
+
+}
+
+.final-message {
+
+  color: #a51f32;
+
+  font-size: 23px;
+
+  line-height: 1.7;
+
+}
+
+
+/* =========================
+   CORIANDOLI
+========================= */
+
+.confetti {
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 30;
+
+}
+
+.confetti i {
+
+  position: absolute;
+
+  top: 40%;
+  left: 50%;
+
+  width: 8px;
+  height: 12px;
+
+  background: #f3cb76;
+
+  animation: burst 1.5s ease-out forwards;
+
+}
+
+@keyframes burst {
+
+  to {
+ transform:
+      translate(var(--x),var(--y))
+      rotate(720deg);
+
+    opacity: 0;
+
+  }
+
+}
+
+
+/* =========================
+   RESPONSIVE IPHONE
+========================= */
+
+@media(max-width:480px) {
+
+  .container {
+
+    padding: 25px 12px 50px;
+
+  }
+
+  .gift.open .lid {
+
+    transform:
+      translate(-10px,-50px)
+      rotate(-30deg);
+
+  }
+
+  button.action {
+
+    font-size: 14px;
+
+  }
+
+  .restaurant {
+
+    min-height: 450px;
+
+    padding: 45px 18px;
+
+  }
+
+}
+
+
+/* RIDUZIONE ANIMAZIONI */
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: .01ms !important;
+
+    transition-duration: .01ms !important;
+
+  }
+
+}
+
+/* FIRMA */
+
+.signature {
+  margin-top: 35px;
+  color: #a51f32;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 42px;
+  font-style: italic;
+  transform: rotate(-7deg);
+  opacity: 0.9;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NEVE -->
+
+<div class="snow" id="snow"></div>
+
+<!-- CORIANDOLI -->
+
+<div class="confetti" id="confetti"></div>
+
+
+<main class="container">
+
+
+<!-- =========================
+     PRIMA SCHERMATA
+========================= -->
+
+<h1>Un piccolo segreto natalizio 🎄</h1>
+
+<p class="subtitle">
+
+  Due piccoli amici hanno custodito<br>
+
+  qualcosa di speciale per te...
+
+</p>
+
+
+<div class="scene">
+
+
+  <!-- IMMAGINE PINGUINI -->
+
+  <img
+    src="pinguini-natale.jpeg"
+    alt="Due teneri pinguini natalizi">
+
+
+  <!-- PACCO REGALO INTERATTIVO -->
+
+  <button
+    class="gift"
+    id="gift"
+    type="button"
+    aria-label="Apri il pacco regalo">
+
+
+    <div class="gift-glow"></div>
+
+    <div class="box"></div>
+
+    <div class="lid">
+
+      <div class="bow">
+
+        <i></i>
+
+        <i></i>
+
+        <b></b>
+
+      </div>
+
+    </div>
+
+  </button>
+
+
+</div>
+
+
+<p id="hint">
+
+  ✨ Tocca il pacco per scoprire la sorpresa ✨
+
+</p>
+
+
+<button class="action" id="openGift">
+
+  🎁 Apri il regalo
+
+</button>
+
+
+<button class="action secondary" id="skip">
+
+  Mostra direttamente la sorpresa
+
+</button>
+
+
+
+<!-- =========================
+     SECONDA SCHERMATA
+========================= -->
+
+<section class="card" id="intro" hidden>
+
+
+  <h2>Quest'anno niente oggetti...</h2>
+
+
+  <p>
+
+    Ti regalo una bella esperienza<br>
+
+    da vivere insieme. ❤️
+
+  </p>
+
+
+  <p>
+
+    Perché i ricordi più belli<br>
+
+    sono quelli che creiamo insieme.
+
+  </p>
+
+
+  <button class="action" id="continue">
+
+    Scopri cosa ti aspetta ✨
+
+  </button>
+
+
+</section>
+
+
+
+<!-- =========================
+     TERZA SCHERMATA
+     SANBRITE
+========================= -->
+
+<section
+  class="card restaurant"
+  id="restaurant"
+  hidden>
+
+
+  <div class="location">
+
+    UN'ESPERIENZA DA VIVERE INSIEME
+
+  </div>
+
+
+  <h2>SANBRITE</h2>
+
+
+  <div class="divider"></div>
+
+
+  <p class="description">
+
+    Una cena speciale in un posto tutto da scoprire.
+
+  </p>
+
+
+  <p>
+
+    Nella splendida cornice di
+
+    <strong>Cortina d'Ampezzo</strong>,
+
+    ci aspetta un'esperienza speciale
+
+    da condividere.
+
+  </p>
+
+
+  <div class="date">
+
+    Data e orario?<br>
+
+    Li scegliamo insieme!
+
+  </div>
+
+
+  <button class="action" id="finish">
+
+    Continua... 🐧
+
+  </button>
+
+
+</section>
+
+
+
+<!-- =========================
+     SCHERMATA FINALE
+========================= -->
+<section class="card" id="final" hidden>
+
+
+  <div class="final-penguins">
+
+    🐧 ❤️ 🐧
+
+  </div>
+
+
+  <div class="final-message">
+
+    I pinguini hanno già prenotato…<br>
+
+    o quasi! 😂
+
+  </div>
+
+
+  <p>
+
+    Buon Natale! ❤️
+
+  </p>
+
+
+  <p>
+
+    Non vedo l'ora di vivere questa esperienza con te.
+
+  </p>
+
+<div class="signature">
+  Marco ❤️
+</div>
+
+</section>
+
+</main>
+
+
+
+<script>
+
+/* =========================
+   NEVE
+========================= */
+
+const snow = document.getElementById("snow");
+
+for(let i=0; i<40; i++){
+
+  const flake = document.createElement("div");
+
+  flake.className = "flake";
+
+  const size = 3 + Math.random()*5;
+
+  flake.style.width = size + "px";
+
+  flake.style.height = size + "px";
+
+  flake.style.left = Math.random()*100 + "%";
+
+  flake.style.opacity = .3 + Math.random()*.6;
+ flake.style.animationDuration =
+    (8 + Math.random()*12) + "s";
+
+  flake.style.animationDelay =
+    (-Math.random()*15) + "s";
+
+  snow.appendChild(flake);
+
+}
+
+
+/* =========================
+   ELEMENTI
+========================= */
+
+const gift = document.getElementById("gift");
+
+const intro = document.getElementById("intro");
+
+const restaurant = document.getElementById("restaurant");
+
+const final = document.getElementById("final");
+
+let opened = false;
+
+
+/* =========================
+   CORIANDOLI
+========================= */
+
+function makeConfetti(){
+
+  const container =
+    document.getElementById("confetti");
+
+  const colors = [
+    "#f3cb76",
+    "#e64b58",
+    "#ffffff",
+    "#9bc8dd"
+  ];
+
+  for(let i=0; i<55; i++){
+
+    const piece = document.createElement("i");
+
+    piece.style.background =
+      colors[Math.floor(Math.random()*colors.length)];
+
+    piece.style.setProperty(
+      "--x",
+      (Math.random()-.5)*650 + "px"
+    );
+
+    piece.style.setProperty(
+      "--y",
+      (Math.random()-.5)*650 + "px"
+    );
+
+    piece.style.animationDelay =
+      Math.random()*.3 + "s";
+
+    container.appendChild(piece);
+
+  }
+
+  setTimeout(()=>{
+
+    container.innerHTML = "";
+
+  },2200);
+
+}
+
+
+/* =========================
+   CAMBIO SCHERMATE
+========================= */
+
+function showCard(card){
+
+  [intro,restaurant,final].forEach(item=>{
+
+    item.hidden = true;
+
+    item.classList.remove("visible");
+
+  });
+
+  card.hidden = false;
+
+  requestAnimationFrame(()=>{
+
+    card.classList.add("visible");
+
+  });
+
+  setTimeout(()=>{
+
+    card.scrollIntoView({
+
+      behavior:
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+
+      block: "center"
+
+    });
+
+  },100);
+
+}
+
+
+/* =========================
+   APERTURA REGALO
+========================= */
+
+function openGift(direct=false){
+
+  if(opened) return;
+
+  opened = true;
+
+  gift.classList.add("open");
+
+  if(direct){
+
+    gift.classList.add("instant");
+
+  }
+
+  gift.disabled = true;
+
+  document.getElementById("hint").textContent =
+    "La sorpresa è tutta per te... ❤️";
+
+  document.getElementById("openGift").hidden = true;
+
+  document.getElementById("skip").hidden = true;
+
+  makeConfetti();
+
+  setTimeout(()=>{
+
+    showCard(intro);
+
+  }, direct ? 100 : 1150);
+
+}
+
+
+/* =========================
+   INTERAZIONI
+========================= */
+
+gift.addEventListener("click",()=>{
+
+  openGift(false);
+
+});
+
+
+document.getElementById("openGift")
+.addEventListener("click",()=>{
+
+  openGift(false);
+
+});
+
+
+document.getElementById("skip")
+.addEventListener("click",()=>{
+
+  openGift(true);
+
+});
+
+
+document.getElementById("continue")
+.addEventListener("click",()=>{
+
+  showCard(restaurant);
+
+});
+
+
+document.getElementById("finish")
+.addEventListener("click",()=>{
+
+  showCard(final);
+
+  makeConfetti();
+
+});
+
+
+</script>
+
+</body>
+
+</html>
